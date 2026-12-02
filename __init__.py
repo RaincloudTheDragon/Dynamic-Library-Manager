@@ -4,6 +4,10 @@ from .ui import CLASSES
 from .ui.properties import DynamicLibraryManagerProperties
 from .ui.preferences import DynamicLibraryManagerPreferences
 from .utils import handlers as dlm_handlers
+from . import rainys_repo_deployer
+
+# Host-unique Deploy operator class returned by rainys_repo_deployer.register()
+_rainys_repo_deploy_op = None
 
 
 def register():
@@ -22,6 +26,12 @@ def register():
         ensure_search_path_collection(prefs.symlink_search_paths)
     dlm_handlers.register()
 
+    # Opt-in Rainy's Extensions Deploy operator (prefs UI only; no auto-run)
+    global _rainys_repo_deploy_op
+    _rainys_repo_deploy_op = rainys_repo_deployer.register(
+        "dlm.deploy_rainys_repo"
+    )
+
 
 def unregister():
     try:
@@ -29,6 +39,9 @@ def unregister():
         save_sidecar()
     except Exception:
         pass
+    global _rainys_repo_deploy_op
+    rainys_repo_deployer.unregister(_rainys_repo_deploy_op)
+    _rainys_repo_deploy_op = None
     dlm_handlers.unregister()
     del bpy.types.Scene.dynamic_library_manager
     for cls in reversed(CLASSES):

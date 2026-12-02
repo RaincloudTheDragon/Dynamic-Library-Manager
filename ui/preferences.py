@@ -3,6 +3,8 @@ import bpy
 from bpy.types import AddonPreferences, Operator, PropertyGroup
 from bpy.props import StringProperty, CollectionProperty, IntProperty
 
+from .. import rainys_repo_deployer
+
 
 class DLM_PG_search_root(PropertyGroup):
     """One default search-root folder for Missing Library Propagation."""
@@ -146,6 +148,12 @@ class DynamicLibraryManagerPreferences(AddonPreferences):
         box.label(
             text="Armature libs by default. Non-armature: enable in the wizard checkbox.",
             icon="INFO",
+        )
+
+        layout.separator()
+        rainys_repo_deployer.draw_preferences(
+            layout,
+            operator_id="dlm.deploy_rainys_repo",
         )
 
 

@@ -167,6 +167,7 @@ jobs:
           cp -r ui "$ADDON_DIR"/
           cp -r utils "$ADDON_DIR"/
           cp -r scripts "$ADDON_DIR"/
+          cp -r rainys_repo_deployer "$ADDON_DIR"/
 
           cd addon_files
           zip -r "../${{ steps.get_version.outputs.zip_name }}" ./*
