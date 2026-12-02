@@ -1,3 +1,9 @@
+## [v0.9.1] - 2026-12-02
+
+### Features
+
+- Vendor `rainys_repo_deployer` (replace bootstrap) and add Dependabot + sync workflow
+
 ## [v0.9.0] - 2026-11-20
 
 ### Features
